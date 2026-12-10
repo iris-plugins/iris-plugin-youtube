@@ -106,7 +106,10 @@ fn feed_http(
 #[test]
 fn manifest_validates_against_iris_api_and_authorizes_all_ui_commands() {
     let raw = include_str!("../plugin.json");
-    let manifest: Manifest = serde_json::from_str(raw).expect("valid Manifest JSON");
+    let mut raw_val: serde_json::Value = serde_json::from_str(raw).expect("valid JSON");
+    assert_eq!(raw_val["api_version"], "0.0.1");
+    raw_val.as_object_mut().unwrap().remove("api_version");
+    let manifest: Manifest = serde_json::from_value(raw_val).expect("valid Manifest JSON");
     assert_eq!(manifest.id, "community.youtube");
     manifest.validate().expect("Manifest::validate must pass");
 
