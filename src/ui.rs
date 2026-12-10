@@ -1,4 +1,4 @@
-//! Declarative SidebarPanel, StatusBadge, Login Modal, Direct Target Modal,
+//! Declarative SidebarPanel (settings + account only), StatusBadge, Login Modal, Direct Target Modal,
 //! Backend Instance Modal, and dynamic `SourceDescriptor` builders.
 
 use crate::auth::{BackendMode, Preferences, StoredSession, height_label};
@@ -25,7 +25,7 @@ pub fn sync_window_ui(
     let badge = StatusBadge {
         id: "yt_status".into(),
         text: status_text,
-        tooltip: Some("点击开关 YouTube SponsorBlock 广告跳过标注".into()),
+        tooltip: Some("点击开关「跳过赞助片段」".into()),
         accent: active_video_id.is_some() && prefs.sponsorblock_enabled,
         action_id: Some("toggle_sponsorblock".into()),
     };
@@ -36,25 +36,25 @@ pub fn sync_window_ui(
             .account_name
             .as_deref()
             .unwrap_or(if !session.access_token.is_empty() {
-                "OAuth 已授权"
+                "已登录（令牌）"
             } else {
-                "Cookie 已登录"
+                "已登录（Cookie）"
             });
         account_widgets.push(Widget::Stat {
-            label: "当前状态".into(),
+            label: "账号".into(),
             value: name.to_owned(),
             accent: true,
         });
         account_widgets.push(Widget::ButtonGroup {
             buttons: vec![
                 ButtonSpec {
-                    label: "更新凭据".into(),
+                    label: "重新登录".into(),
                     action_id: "login".into(),
                     icon: None,
                     accent: false,
                 },
                 ButtonSpec {
-                    label: "退出登录".into(),
+                    label: "退出".into(),
                     action_id: "logout".into(),
                     icon: None,
                     accent: false,
@@ -63,125 +63,133 @@ pub fn sync_window_ui(
         });
     } else {
         account_widgets.push(Widget::Label {
-            text: "未登录（默认通过 ANDROID / IOS InnerTube 免登录直连 4K60 与直播；导入 Cookie 或 OAuth 令牌后可解锁订阅动态、个人片单与观看历史）".into(),
+            text: "登录后可看订阅、片单和历史。首页、趋势、直播不用登录。".into(),
             muted: true,
             mono: false,
         });
         account_widgets.push(Widget::Button {
-            label: "Cookie / 令牌登录…".into(),
+            label: "登录…".into(),
             action_id: "login".into(),
             icon: None,
             accent: true,
         });
     }
-
-    let quick_section = SidebarSection {
-        heading: "直达打开".into(),
-        widgets: vec![
-            Widget::Input {
-                id: "quick_target".into(),
-                label: Some("视频 ID / YouTube 链接 / 播放列表 PL… / 频道 @…".into()),
-                value: String::new(),
-                placeholder: "例如 dQw4w9WgXcQ 或 https://youtu.be/...".into(),
-                secret: false,
-                action_id: Some("open_quick_target".into()),
-            },
-            Widget::Button {
-                label: "打开链接 / ID 输入窗…".into(),
-                action_id: "open_target".into(),
-                icon: None,
-                accent: false,
-            },
-        ],
-    };
+    account_widgets.push(Widget::Label {
+        text: "凭据只存系统钥匙串，不写进文件或日志。".into(),
+        muted: true,
+        mono: false,
+    });
 
     let playback_section = SidebarSection {
-        heading: "画质与播放增强".into(),
+        heading: "播放".into(),
         widgets: vec![
             Widget::Select {
                 id: "preferred_height".into(),
-                label: Some(format!(
-                    "默认最高画质（当前：{}）",
-                    height_label(prefs.preferred_height)
-                )),
+                label: Some("默认画质".into()),
                 selected: prefs.preferred_height.to_string(),
                 options: vec![
-                    opt("2160", "4K (2160P)"),
-                    opt("1440", "2K (1440P)"),
-                    opt("1080", "1080P FHD"),
-                    opt("720", "720P HD"),
-                    opt("480", "480P SD"),
-                    opt("0", "纯音频模式"),
+                    opt("2160", "4K"),
+                    opt("1440", "2K"),
+                    opt("1080", "1080P"),
+                    opt("720", "720P"),
+                    opt("480", "480P"),
+                    opt("0", "只听声音"),
                 ],
                 action_id: Some("set_preferred_height".into()),
             },
             Widget::Select {
                 id: "preferred_codec".into(),
-                label: Some("首选视频编码".into()),
+                label: Some("视频编码".into()),
                 selected: prefs.preferred_codec.clone(),
                 options: vec![
-                    opt("vp9", "VP9（推荐，兼容性与 4K 最佳）"),
-                    opt("av1", "AV1（高压缩比）"),
-                    opt("avc", "AVC / H.264"),
+                    opt("vp9", "VP9（推荐，兼容最好）"),
+                    opt("av1", "AV1（更省流量）"),
+                    opt("avc", "H.264（老机器）"),
                 ],
                 action_id: Some("set_preferred_codec".into()),
             },
+            Widget::Label {
+                text: "机器不支持所选编码时自动换。".into(),
+                muted: true,
+                mono: false,
+            },
             Widget::Toggle {
                 id: "sponsorblock_enabled".into(),
-                label: "启用 SponsorBlock 广告/片头跳过区间".into(),
+                label: "跳过赞助片段".into(),
                 checked: prefs.sponsorblock_enabled,
                 action_id: Some("set_sponsorblock_enabled".into()),
             },
+            Widget::Label {
+                text: "用社区标注（SponsorBlock），片头片尾、赞助口播会标在进度条上。".into(),
+                muted: true,
+                mono: false,
+            },
             Widget::Toggle {
                 id: "subtitles_enabled".into(),
-                label: "自动挂载 YouTube 多语言字幕 (WebVTT)".into(),
+                label: "自动加载字幕".into(),
                 checked: prefs.subtitles_enabled,
                 action_id: Some("set_subtitles_enabled".into()),
             },
             Widget::Select {
                 id: "preferred_sub_lang".into(),
-                label: Some("首选字幕语言".into()),
+                label: Some("字幕语言".into()),
                 selected: prefs.preferred_sub_lang.clone(),
                 options: vec![
-                    opt("zh-Hans", "简体中文 (zh-Hans)"),
-                    opt("zh-Hant", "繁體中文 (zh-Hant)"),
-                    opt("en", "English (en)"),
-                    opt("ja", "日本語 (ja)"),
-                    opt("all", "全部可用轨道（最多 4 条）"),
+                    opt("zh-Hans", "简体中文"),
+                    opt("zh-Hant", "繁體中文"),
+                    opt("en", "English"),
+                    opt("ja", "日本語"),
+                    opt("all", "全部（最多 4 条）"),
                 ],
                 action_id: Some("set_preferred_sub_lang".into()),
             },
         ],
     };
 
-    let mut backend_widgets = vec![
+    let instance = prefs.custom_instance.trim();
+    let mut advanced_widgets = vec![
         Widget::Select {
             id: "backend_mode".into(),
-            label: Some(format!("解析引擎（{}）", prefs.backend_mode.label())),
+            label: Some("视频来源".into()),
             selected: prefs.backend_mode.as_str().into(),
             options: vec![
-                opt("auto", "自动（InnerTube 优先 + 实例容灾）"),
-                opt("innertube", "仅直连 YouTube InnerTube"),
-                opt("piped", "优先使用 Piped API 实例"),
-                opt("invidious", "优先使用 Invidious API 实例"),
+                opt(BackendMode::Auto.as_str(), BackendMode::Auto.label()),
+                opt(
+                    BackendMode::InnerTube.as_str(),
+                    BackendMode::InnerTube.label(),
+                ),
+                opt(BackendMode::Piped.as_str(), BackendMode::Piped.label()),
+                opt(
+                    BackendMode::Invidious.as_str(),
+                    BackendMode::Invidious.label(),
+                ),
             ],
             action_id: Some("set_backend_mode".into()),
         },
+        Widget::Label {
+            text: "直连走 YouTube InnerTube 接口；备用服务器是 Piped / Invidious 实例。".into(),
+            muted: true,
+            mono: false,
+        },
         Widget::Stat {
-            label: "备用/自建实例".into(),
-            value: prefs.custom_instance.clone(),
+            label: "备用服务器".into(),
+            value: if instance.is_empty() {
+                "未设置".into()
+            } else {
+                instance.to_owned()
+            },
             accent: has_private_grant,
         },
     ];
     if has_private_grant {
-        backend_widgets.push(Widget::Label {
-            text: "已获得宿主私网/自定义端口 Origin 授权".into(),
+        advanced_widgets.push(Widget::Label {
+            text: "已允许连接这台局域网服务器。".into(),
             muted: true,
             mono: false,
         });
     }
-    backend_widgets.push(Widget::Button {
-        label: "配置实例与分区国家码…".into(),
+    advanced_widgets.push(Widget::Button {
+        label: "设置备用服务器和趋势地区…".into(),
         action_id: "configure_backend".into(),
         icon: None,
         accent: false,
@@ -191,14 +199,13 @@ pub fn sync_window_ui(
         title: "YouTube".into(),
         sections: vec![
             SidebarSection {
-                heading: "账号与身份".into(),
+                heading: "账号".into(),
                 widgets: account_widgets,
             },
-            quick_section,
             playback_section,
             SidebarSection {
-                heading: "解析后端与容灾实例".into(),
-                widgets: backend_widgets,
+                heading: "高级".into(),
+                widgets: advanced_widgets,
             },
         ],
         timer: None,
@@ -248,9 +255,9 @@ pub fn build_login_modal(current_name: Option<&str>) -> PluginModal {
 pub fn build_target_modal() -> PluginModal {
     PluginModal {
         id: "yt_open_target".into(),
-        title: "直达打开 YouTube 媒体 / 片单 / 频道".into(),
+        title: "打开 YouTube 视频、片单或频道".into(),
         subtitle: Some(
-            "支持 11 位视频 ID、youtube.com / youtu.be / shorts / live 链接、PL 片单号或 @handle / UC 频道号；提交后将置顶到「YouTube · 首页与搜索」便于一键打开，也可通过 Ctrl+U / ⌘U 直接粘贴链接起播".into(),
+            "支持 11 位视频 ID、youtube.com / youtu.be / shorts / live 链接、PL 片单号或 @handle / UC 频道号；提交后放在「YouTube · 首页」最上面。也可以直接粘贴到搜索框，或按 Ctrl+U / ⌘U 粘贴链接播放".into(),
         ),
         widgets: vec![Widget::Input {
             id: "target".into(),
@@ -260,7 +267,7 @@ pub fn build_target_modal() -> PluginModal {
             secret: false,
             action_id: None,
         }],
-        submit_label: Some("置顶到首页目录".into()),
+        submit_label: Some("放到首页".into()),
         cancel_label: Some("取消".into()),
         timer: None,
     }
@@ -269,14 +276,14 @@ pub fn build_target_modal() -> PluginModal {
 pub fn build_backend_modal(prefs: &Preferences) -> PluginModal {
     PluginModal {
         id: "yt_backend".into(),
-        title: "配置 YouTube 解析后端与实例".into(),
+        title: "YouTube 视频来源与备用服务器".into(),
         subtitle: Some(
-            "支持公共或自建内网 Piped / Invidious 实例（若填入局域网 IP 或 HTTP 地址，宿主将自动弹出一次性私网 Origin 授权确认单）".into(),
+            "备用服务器可以是公共的，也可以是家里自建的 Piped / Invidious 实例。填局域网地址时，Iris 会先问你是否允许连接。".into(),
         ),
         widgets: vec![
             Widget::Select {
                 id: "mode".into(),
-                label: Some("首选解析模式".into()),
+                label: Some("视频来源".into()),
                 selected: prefs.backend_mode.as_str().into(),
                 options: vec![
                     opt(BackendMode::Auto.as_str(), BackendMode::Auto.label()),
@@ -288,7 +295,7 @@ pub fn build_backend_modal(prefs: &Preferences) -> PluginModal {
             },
             Widget::Input {
                 id: "instance".into(),
-                label: Some("Piped / Invidious API 基地址".into()),
+                label: Some("备用服务器地址（Piped / Invidious API）".into()),
                 value: prefs.custom_instance.clone(),
                 placeholder: "https://pipedapi.kavin.rocks 或 http://192.168.1.50:3000".into(),
                 secret: false,
@@ -296,7 +303,7 @@ pub fn build_backend_modal(prefs: &Preferences) -> PluginModal {
             },
             Widget::Input {
                 id: "region".into(),
-                label: Some("热门趋势国家/地区代码（ISO 3166-1 两位字母）".into()),
+                label: Some("趋势地区（两位国家/地区代码，如 US、JP）".into()),
                 value: prefs.region.clone(),
                 placeholder: "US / JP / HK / TW / GB".into(),
                 secret: false,
@@ -328,51 +335,51 @@ pub fn sync_sources(authenticated: bool) -> HostCommand {
         sources: vec![
             src(
                 "home",
-                "YouTube · 首页与搜索",
-                "首页推荐流与全站视频 / 直播 / 片单 / 频道检索",
+                "YouTube · 首页",
+                "首页推荐，搜索视频、直播、片单和频道",
                 "video",
                 true,
                 false,
             ),
             src(
                 "trending",
-                "YouTube · 热门趋势",
-                "全球及分区时下流行视频榜单",
+                "YouTube · 趋势",
+                "所在地区时下流行的视频",
                 "video",
                 true,
                 false,
             ),
             src(
+                "live",
+                "YouTube · 直播",
+                "正在直播的频道",
+                "globe",
+                true,
+                false,
+            ),
+            src(
                 "subscriptions",
-                "YouTube · 订阅动态",
-                "已订阅频道最新发布（需登录）",
+                "YouTube · 订阅",
+                "已订阅频道的最新视频（需登录）",
                 "video",
                 false,
                 true,
             ),
             src(
                 "playlists",
-                "YouTube · 收藏与片单",
-                "稍后观看、顶过的视频与个人片单库（需登录）",
+                "YouTube · 片单",
+                "稍后观看、赞过的视频和你的片单（需登录）",
                 "folder",
                 true,
                 true,
             ),
             src(
                 "history",
-                "YouTube · 观看历史",
-                "账号云端观看记录游标浏览（需登录）",
+                "YouTube · 历史",
+                "账号的观看记录（需登录）",
                 "video",
                 false,
                 true,
-            ),
-            src(
-                "live",
-                "YouTube · 正在直播",
-                "热门直播间与实时频道流检索",
-                "globe",
-                true,
-                false,
             ),
         ],
     }
@@ -382,10 +389,10 @@ pub fn refresh_all_sources() -> Vec<HostCommand> {
     [
         "home",
         "trending",
+        "live",
         "subscriptions",
         "playlists",
         "history",
-        "live",
     ]
     .into_iter()
     .map(|sid| HostCommand::RefreshSource {
