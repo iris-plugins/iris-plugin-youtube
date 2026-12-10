@@ -1,7 +1,7 @@
 {
   "id": "community.youtube",
   "name": "YouTube",
-  "version": "0.0.4",
+  "version": "0.0.5",
   "author": "Iris Community",
   "description": "独立 YouTube Wasm 沙箱插件（Protocol 2 / ABI 2）：支持 InnerTube 多客户端（ANDROID / IOS / WEB）与自定义 Piped / Invidious 实例容灾、4K60 AV1/VP9 音画分轨与直播 HLS 播放、链接直达解析、多语言字幕自动转 WebVTT、视频章节、Most Replayed 高能热力条、SponsorBlock 广告片段跳过，以及系统凭据库隔离的 Cookie (SAPISIDHASH) / OAuth 令牌登录。",
   "protocol": 2,
@@ -38,24 +38,32 @@
   "sources": [
     {
       "id": "home",
-      "name": "YouTube · 首页与搜索",
-      "subtitle": "首页推荐流与全站视频 / 直播 / 片单 / 频道检索",
+      "name": "YouTube · 首页",
+      "subtitle": "首页推荐，搜索视频、直播、片单和频道",
       "icon": "video",
       "badge": "YouTube",
       "supports_search": true
     },
     {
       "id": "trending",
-      "name": "YouTube · 热门趋势",
-      "subtitle": "全球及分区时下流行视频榜单",
+      "name": "YouTube · 趋势",
+      "subtitle": "所在地区时下流行的视频",
       "icon": "video",
       "badge": "YouTube",
       "supports_search": true
     },
     {
+      "id": "live",
+      "name": "YouTube · 直播",
+      "subtitle": "正在直播的频道",
+      "icon": "globe",
+      "badge": "YouTube",
+      "supports_search": true
+    },
+    {
       "id": "subscriptions",
-      "name": "YouTube · 订阅动态",
-      "subtitle": "已订阅频道最新发布（需登录）",
+      "name": "YouTube · 订阅",
+      "subtitle": "已订阅频道的最新视频（需登录）",
       "icon": "video",
       "badge": "YouTube",
       "requires_auth": true,
@@ -63,8 +71,8 @@
     },
     {
       "id": "playlists",
-      "name": "YouTube · 收藏与片单",
-      "subtitle": "稍后观看、顶过的视频与个人片单库（需登录）",
+      "name": "YouTube · 片单",
+      "subtitle": "稍后观看、赞过的视频和你的片单（需登录）",
       "icon": "folder",
       "badge": "YouTube",
       "supports_search": true,
@@ -73,43 +81,35 @@
     },
     {
       "id": "history",
-      "name": "YouTube · 观看历史",
-      "subtitle": "账号云端观看记录游标浏览（需登录）",
+      "name": "YouTube · 历史",
+      "subtitle": "账号的观看记录（需登录）",
       "icon": "video",
       "badge": "YouTube",
       "requires_auth": true,
       "auth_command_id": "login"
-    },
-    {
-      "id": "live",
-      "name": "YouTube · 正在直播",
-      "subtitle": "热门直播间与实时频道流检索",
-      "icon": "globe",
-      "badge": "YouTube",
-      "supports_search": true
     }
   ],
   "commands": [
     {
       "id": "open_target",
-      "title": "YouTube：输入视频 ID / 链接 / 播放列表 / 频道打开…"
+      "title": "YouTube：打开视频链接、片单或频道…"
     },
     {
       "id": "login",
-      "title": "YouTube：Cookie / OAuth 令牌登录…"
+      "title": "YouTube：登录…"
     },
     {
       "id": "configure_backend",
-      "title": "YouTube：配置解析后端与 Piped / Invidious 实例…"
+      "title": "YouTube：视频来源与备用服务器…"
     },
     {
       "id": "toggle_sponsorblock",
-      "title": "YouTube：开关 SponsorBlock 广告跳过区间",
+      "title": "YouTube：跳过赞助片段 开/关",
       "context_menu": true
     },
     {
       "id": "reload_enhancements",
-      "title": "YouTube：刷新当前视频字幕、章节与高能条",
+      "title": "YouTube：重新加载字幕和章节",
       "context_menu": true
     },
     {

@@ -452,7 +452,7 @@ impl YoutubePlugin {
                         HostCommand::SourceError {
                             request_id,
                             message: format!(
-                                "已将片单 {playlist_id} 置顶至「YouTube · 首页与搜索」，请在侧栏展开选集"
+                                "已将片单 {playlist_id} 置顶至「YouTube · 首页」，请在侧栏展开选集"
                             ),
                         },
                     ])
@@ -547,10 +547,6 @@ impl YoutubePlugin {
                     modal: Box::new(ui::build_target_modal()),
                 });
             }
-            "open_quick_target" => {
-                let raw = value.unwrap_or_default();
-                cmds.extend(self.pin_quick_target(state, &raw, false));
-            }
             "configure_backend" => {
                 cmds.push(HostCommand::OpenModal {
                     modal: Box::new(ui::build_backend_modal(&self.prefs)),
@@ -636,7 +632,7 @@ impl YoutubePlugin {
                     cmds.extend(self.sync_ui(state));
                     cmds.extend(ui::refresh_all_sources());
                     cmds.push(ui::toast(format!(
-                        "解析引擎已切换为：{}",
+                        "视频来源已改为：{}",
                         self.prefs.backend_mode.label()
                     )));
                 }
@@ -698,7 +694,7 @@ impl YoutubePlugin {
             }
             "yt_open_target" => {
                 let raw = values.get("target").map(String::as_str).unwrap_or("");
-                Ok(self.pin_quick_target(state, raw, true))
+                Ok(self.pin_quick_target(state, raw))
             }
             "yt_backend" => {
                 let mode_str = values.get("mode").map(String::as_str).unwrap_or("auto");
@@ -748,12 +744,7 @@ impl YoutubePlugin {
         }
     }
 
-    fn pin_quick_target(
-        &self,
-        state: &mut WindowState,
-        raw: &str,
-        close_modal: bool,
-    ) -> Vec<HostCommand> {
+    fn pin_quick_target(&self, state: &mut WindowState, raw: &str) -> Vec<HostCommand> {
         let Some(target) = parse_target(raw) else {
             return vec![ui::toast(
                 "未识别有效的 YouTube 视频 ID、链接、PL 片单号或 @ 频道号",
@@ -762,28 +753,26 @@ impl YoutubePlugin {
         let hint = match &target {
             YoutubeTarget::Video { video_id, .. } => {
                 format!(
-                    "已将视频 {video_id} 置顶至「YouTube · 首页与搜索」（也可按 Ctrl+U 粘贴 https://youtu.be/{video_id} 直接播放）"
+                    "已将视频 {video_id} 置顶至「YouTube · 首页」（也可按 Ctrl+U 粘贴 https://youtu.be/{video_id} 直接播放）"
                 )
             }
             YoutubeTarget::Playlist { playlist_id } => {
-                format!("已将片单 {playlist_id} 置顶至「YouTube · 首页与搜索」")
+                format!("已将片单 {playlist_id} 置顶至「YouTube · 首页」")
             }
             YoutubeTarget::Channel { channel_ref } => {
-                format!("已将频道 {channel_ref} 置顶至「YouTube · 首页与搜索」")
+                format!("已将频道 {channel_ref} 置顶至「YouTube · 首页」")
             }
         };
         state.pinned_target = Some(target);
-        let mut cmds = Vec::new();
-        if close_modal {
-            cmds.push(HostCommand::CloseModal {
+        vec![
+            HostCommand::CloseModal {
                 id: Some("yt_open_target".into()),
-            });
-        }
-        cmds.push(HostCommand::RefreshSource {
-            source_id: "home".into(),
-        });
-        cmds.push(ui::toast(hint));
-        cmds
+            },
+            HostCommand::RefreshSource {
+                source_id: "home".into(),
+            },
+            ui::toast(hint),
+        ]
     }
 
     fn persist_prefs(&self, host: &mut impl Host) {

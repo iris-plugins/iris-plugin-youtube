@@ -47,10 +47,10 @@ impl BackendMode {
 
     pub fn label(self) -> &'static str {
         match self {
-            Self::Auto => "自动（InnerTube 优先 + 实例容灾）",
-            Self::InnerTube => "仅直连 YouTube InnerTube",
-            Self::Piped => "优先使用 Piped API 实例",
-            Self::Invidious => "优先使用 Invidious API 实例",
+            Self::Auto => "自动 — 直连失败时改用备用服务器",
+            Self::InnerTube => "只直连 YouTube",
+            Self::Piped => "优先用备用服务器（Piped）",
+            Self::Invidious => "优先用备用服务器（Invidious）",
         }
     }
 }

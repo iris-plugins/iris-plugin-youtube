@@ -543,12 +543,12 @@ pub fn parse_browse_or_search_page(
 
 fn default_source_title(source_id: &str) -> &'static str {
     match source_id {
-        "home" => "YouTube · 首页与搜索",
-        "trending" => "YouTube · 热门趋势",
-        "subscriptions" => "YouTube · 订阅动态",
-        "playlists" => "YouTube · 收藏与片单",
-        "history" => "YouTube · 观看历史",
-        "live" => "YouTube · 正在直播",
+        "home" => "YouTube · 首页",
+        "trending" => "YouTube · 趋势",
+        "subscriptions" => "YouTube · 订阅",
+        "playlists" => "YouTube · 片单",
+        "history" => "YouTube · 历史",
+        "live" => "YouTube · 直播",
         _ => "YouTube",
     }
 }

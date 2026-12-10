@@ -1112,7 +1112,7 @@ dependencies = [
 
 [[package]]
 name = "iris-plugin-youtube"
-version = "0.0.4"
+version = "0.0.5"
 dependencies = [
  "iris-api",
  "iris-base",
