@@ -1,7 +1,7 @@
 {
   "id": "community.youtube",
   "name": "YouTube",
-  "version": "0.0.5",
+  "version": "0.0.6",
   "author": "Iris Community",
   "description": "独立 YouTube Wasm 沙箱插件（Protocol 2 / ABI 2）：支持 InnerTube 多客户端（ANDROID / IOS / WEB）与自定义 Piped / Invidious 实例容灾、4K60 AV1/VP9 音画分轨与直播 HLS 播放、链接直达解析、多语言字幕自动转 WebVTT、视频章节、Most Replayed 高能热力条、SponsorBlock 广告片段跳过，以及系统凭据库隔离的 Cookie (SAPISIDHASH) / OAuth 令牌登录。",
   "protocol": 2,

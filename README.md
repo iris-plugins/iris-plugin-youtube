@@ -1,3 +1,5 @@
+简体中文 · [English](README.en.md)
+
 # YouTube 插件（`community.youtube` · Protocol 2 / ABI 2）
 
 面向 [Iris](https://github.com/Alpenl/iris)（`v0.0.4+`）的**独立 Wasm 沙箱插件**，完全基于公开的 `iris-plugin-sdk` 构建，零主体代码侵入。
