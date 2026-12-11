@@ -41,6 +41,10 @@ python3 -B package.py --locked --verify-reproducible --versioned-copy
 
 构建产物输出至 `dist/community.youtube.irisplugin` 与 `dist/SHA256SUMS`。
 
+## 参与维护
+
+这个插件目前只有一位维护者，正在[招募共同维护者](https://github.com/iris-plugins/iris-plugin-youtube/issues/5)。修 bug、跟进上游接口变化、回答使用问题都欢迎，入门可以从带 [`good first issue`](https://github.com/iris-plugins/iris-plugin-youtube/labels/good%20first%20issue) 的 Issue 开始，贡献流程见 [贡献指南](https://github.com/iris-plugins/.github/blob/main/CONTRIBUTING.md)。
+
 ## 许可证
 
 采用 `MIT OR Apache-2.0` 双重许可发布。
