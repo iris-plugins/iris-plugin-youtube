@@ -461,6 +461,11 @@ pub fn parse_browse_or_search_page(
                 subtitle: Some(sub.to_owned()),
                 variants: Vec::new(),
                 thumbnail: None,
+                badge: None,
+                description: None,
+                watched_ratio: None,
+                actions: Vec::new(),
+                playable_folder: false,
             });
         }
     }
@@ -521,6 +526,7 @@ pub fn parse_browse_or_search_page(
                 },
             ],
             selected: Some(selected),
+            required: false,
         }]
     } else {
         Vec::new()
@@ -538,6 +544,7 @@ pub fn parse_browse_or_search_page(
             && matches!(source_id, "subscriptions" | "playlists" | "history"))
         .then(|| "请先登录 YouTube 账号以同步个人订阅与片单".into()),
         filters: page_filters,
+        breadcrumbs: Vec::new(),
     })
 }
 
@@ -727,6 +734,11 @@ fn parse_video_renderer(v: &Value) -> Option<SourceEntry> {
             headers: Vec::new(),
             origin_grant: None,
         }),
+        badge: None,
+        description: None,
+        watched_ratio: None,
+        actions: Vec::new(),
+        playable_folder: false,
     })
 }
 
@@ -762,6 +774,11 @@ fn parse_lockup_view_model(lockup: &Value) -> Option<SourceEntry> {
             subtitle,
             variants: Vec::new(),
             thumbnail: None,
+            badge: None,
+            description: None,
+            watched_ratio: None,
+            actions: Vec::new(),
+            playable_folder: false,
         });
     }
     if !is_valid_video_id(content_id) {
@@ -781,6 +798,11 @@ fn parse_lockup_view_model(lockup: &Value) -> Option<SourceEntry> {
             headers: Vec::new(),
             origin_grant: None,
         }),
+        badge: None,
+        description: None,
+        watched_ratio: None,
+        actions: Vec::new(),
+        playable_folder: false,
     })
 }
 
@@ -822,6 +844,11 @@ fn parse_playlist_renderer(pl: &Value) -> Option<SourceEntry> {
         subtitle: (!sub.is_empty()).then(|| sub.join(" · ")),
         variants: Vec::new(),
         thumbnail: None,
+        badge: None,
+        description: None,
+        watched_ratio: None,
+        actions: Vec::new(),
+        playable_folder: false,
     })
 }
 
@@ -849,6 +876,11 @@ fn parse_channel_renderer(ch: &Value) -> Option<SourceEntry> {
             .filter(|s| !s.is_empty()),
         variants: Vec::new(),
         thumbnail: None,
+        badge: None,
+        description: None,
+        watched_ratio: None,
+        actions: Vec::new(),
+        playable_folder: false,
     })
 }
 
@@ -1244,6 +1276,9 @@ fn walk_next_tree(
                     },
                     entry_id: format!("video:{vid}"),
                     title,
+                    kind: None,
+                    duration: None,
+                    subtitle: None,
                 });
             }
             for val in map.values() {
