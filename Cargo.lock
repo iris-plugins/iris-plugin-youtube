@@ -1012,6 +1012,15 @@ checksum = "791930b43c0d5973160d90a8f3894509f2b273430f5c5c73b668636d0287c5c0"
 
 [[package]]
 name = "iris-api"
+version = "0.0.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d48b40ef1f79037b900e21f02b584294b9a4969733d78764dbca2041bc2ef978"
+dependencies = [
+ "serde",
+]
+
+[[package]]
+name = "iris-api"
 version = "0.0.12"
 source = "git+https://github.com/Alpenl/iris.git?tag=v0.0.12#cdf572887593b6964337796159f589fdf8a50549"
 dependencies = [
@@ -1080,7 +1089,7 @@ dependencies = [
  "futures",
  "httparse",
  "httpdate",
- "iris-api",
+ "iris-api 0.0.12",
  "iris-base",
  "iris-core",
  "libc",
@@ -1102,10 +1111,11 @@ dependencies = [
 
 [[package]]
 name = "iris-plugin-sdk"
-version = "0.0.12"
-source = "git+https://github.com/Alpenl/iris.git?tag=v0.0.12#cdf572887593b6964337796159f589fdf8a50549"
+version = "0.0.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "5e8ba1a8a8058aefdc3a13b92aae5055bac65d5ef000be4007fa3536f2c007f9"
 dependencies = [
- "iris-api",
+ "iris-api 0.0.1",
  "serde",
  "serde_json",
 ]
@@ -1114,7 +1124,7 @@ dependencies = [
 name = "iris-plugin-youtube"
 version = "0.0.5"
 dependencies = [
- "iris-api",
+ "iris-api 0.0.12",
  "iris-base",
  "iris-core",
  "iris-plugin-host",

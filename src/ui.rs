@@ -28,6 +28,7 @@ pub fn sync_window_ui(
         tooltip: Some("点击开关「跳过赞助片段」".into()),
         accent: active_video_id.is_some() && prefs.sponsorblock_enabled,
         action_id: Some("toggle_sponsorblock".into()),
+        color: None,
     };
 
     let mut account_widgets = Vec::new();
@@ -44,6 +45,7 @@ pub fn sync_window_ui(
             label: "账号".into(),
             value: name.to_owned(),
             accent: true,
+            color: None,
         });
         account_widgets.push(Widget::ButtonGroup {
             buttons: vec![
@@ -52,12 +54,18 @@ pub fn sync_window_ui(
                     action_id: "login".into(),
                     icon: None,
                     accent: false,
+                    color: None,
+                    disabled: false,
+                    tooltip: None,
                 },
                 ButtonSpec {
                     label: "退出".into(),
                     action_id: "logout".into(),
                     icon: None,
                     accent: false,
+                    color: None,
+                    disabled: false,
+                    tooltip: None,
                 },
             ],
         });
@@ -66,18 +74,27 @@ pub fn sync_window_ui(
             text: "登录后可看订阅、片单和历史。首页、趋势、直播不用登录。".into(),
             muted: true,
             mono: false,
+            color: None,
+            size: None,
+            bold: false,
         });
         account_widgets.push(Widget::Button {
             label: "登录…".into(),
             action_id: "login".into(),
             icon: None,
             accent: true,
+            color: None,
+            disabled: false,
+            tooltip: None,
         });
     }
     account_widgets.push(Widget::Label {
         text: "凭据只存系统钥匙串，不写进文件或日志。".into(),
         muted: true,
         mono: false,
+        color: None,
+        size: None,
+        bold: false,
     });
 
     let playback_section = SidebarSection {
@@ -112,6 +129,9 @@ pub fn sync_window_ui(
                 text: "机器不支持所选编码时自动换。".into(),
                 muted: true,
                 mono: false,
+                color: None,
+                size: None,
+                bold: false,
             },
             Widget::Toggle {
                 id: "sponsorblock_enabled".into(),
@@ -123,6 +143,9 @@ pub fn sync_window_ui(
                 text: "用社区标注（SponsorBlock），片头片尾、赞助口播会标在进度条上。".into(),
                 muted: true,
                 mono: false,
+                color: None,
+                size: None,
+                bold: false,
             },
             Widget::Toggle {
                 id: "subtitles_enabled".into(),
@@ -144,6 +167,8 @@ pub fn sync_window_ui(
                 action_id: Some("set_preferred_sub_lang".into()),
             },
         ],
+        collapsible: false,
+        collapsed: false,
     };
 
     let instance = prefs.custom_instance.trim();
@@ -170,6 +195,9 @@ pub fn sync_window_ui(
             text: "直连走 YouTube InnerTube 接口；备用服务器是 Piped / Invidious 实例。".into(),
             muted: true,
             mono: false,
+            color: None,
+            size: None,
+            bold: false,
         },
         Widget::Stat {
             label: "备用服务器".into(),
@@ -179,6 +207,7 @@ pub fn sync_window_ui(
                 instance.to_owned()
             },
             accent: has_private_grant,
+            color: None,
         },
     ];
     if has_private_grant {
@@ -186,6 +215,9 @@ pub fn sync_window_ui(
             text: "已允许连接这台局域网服务器。".into(),
             muted: true,
             mono: false,
+            color: None,
+            size: None,
+            bold: false,
         });
     }
     advanced_widgets.push(Widget::Button {
@@ -193,6 +225,9 @@ pub fn sync_window_ui(
         action_id: "configure_backend".into(),
         icon: None,
         accent: false,
+        color: None,
+        disabled: false,
+        tooltip: None,
     });
 
     let panel = SidebarPanel {
@@ -201,11 +236,15 @@ pub fn sync_window_ui(
             SidebarSection {
                 heading: "账号".into(),
                 widgets: account_widgets,
+                collapsible: false,
+                collapsed: false,
             },
             playback_section,
             SidebarSection {
                 heading: "高级".into(),
                 widgets: advanced_widgets,
+                collapsible: false,
+                collapsed: false,
             },
         ],
         timer: None,
@@ -249,6 +288,9 @@ pub fn build_login_modal(current_name: Option<&str>) -> PluginModal {
         submit_label: Some("保存并验证".into()),
         cancel_label: Some("取消".into()),
         timer: None,
+        width: None,
+        max_height: None,
+        hide_footer: false,
     }
 }
 
@@ -270,6 +312,9 @@ pub fn build_target_modal() -> PluginModal {
         submit_label: Some("放到首页".into()),
         cancel_label: Some("取消".into()),
         timer: None,
+        width: None,
+        max_height: None,
+        hide_footer: false,
     }
 }
 
@@ -313,6 +358,9 @@ pub fn build_backend_modal(prefs: &Preferences) -> PluginModal {
         submit_label: Some("保存配置".into()),
         cancel_label: Some("取消".into()),
         timer: None,
+        width: None,
+        max_height: None,
+        hide_footer: false,
     }
 }
 

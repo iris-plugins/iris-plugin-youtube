@@ -199,6 +199,7 @@ pub fn parse_fallback_browse(
         authenticated: true,
         auth_hint: None,
         filters: Vec::new(),
+        breadcrumbs: Vec::new(),
     })
 }
 
@@ -235,6 +236,11 @@ fn parse_fallback_item(item: &Value, origin_grant: Option<Id>) -> Option<SourceE
                 .filter(|s| !s.is_empty()),
             variants: Vec::new(),
             thumbnail: None,
+            badge: None,
+            description: None,
+            watched_ratio: None,
+            actions: Vec::new(),
+            playable_folder: false,
         });
     }
     if item_type == "channel" {
@@ -265,6 +271,11 @@ fn parse_fallback_item(item: &Value, origin_grant: Option<Id>) -> Option<SourceE
             subtitle: None,
             variants: Vec::new(),
             thumbnail: None,
+            badge: None,
+            description: None,
+            watched_ratio: None,
+            actions: Vec::new(),
+            playable_folder: false,
         });
     }
 
@@ -332,6 +343,11 @@ fn parse_fallback_item(item: &Value, origin_grant: Option<Id>) -> Option<SourceE
             headers: Vec::new(),
             origin_grant: thumb_grant,
         }),
+        badge: None,
+        description: None,
+        watched_ratio: None,
+        actions: Vec::new(),
+        playable_folder: false,
     })
 }
 

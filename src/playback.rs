@@ -123,6 +123,10 @@ pub fn build_resolved_media(
                 subtitles: Vec::new(),
             },
             playlist: trim_playlist(&data.playlist),
+            start_position_secs: None,
+            chapters: Vec::new(),
+            heat: Vec::new(),
+            skip: Vec::new(),
         });
     }
 
@@ -176,6 +180,10 @@ pub fn build_resolved_media(
                 subtitles: Vec::new(),
             },
             playlist: trim_playlist(&data.playlist),
+            start_position_secs: None,
+            chapters: Vec::new(),
+            heat: Vec::new(),
+            skip: Vec::new(),
         });
     }
 
@@ -207,6 +215,10 @@ pub fn build_resolved_media(
                     subtitles: Vec::new(),
                 },
                 playlist: trim_playlist(&data.playlist),
+                start_position_secs: None,
+                chapters: Vec::new(),
+                heat: Vec::new(),
+                skip: Vec::new(),
             });
         }
         return Err("未能提取到可播放的视频流地址".into());
@@ -305,6 +317,10 @@ pub fn build_resolved_media(
             subtitles: Vec::new(),
         },
         playlist: trim_playlist(&data.playlist),
+        start_position_secs: None,
+        chapters: Vec::new(),
+        heat: Vec::new(),
+        skip: Vec::new(),
     })
 }
 
@@ -420,6 +436,9 @@ pub fn trim_playlist(items: &[PlaylistEntry]) -> Vec<PlaylistEntry> {
             } else {
                 clean_title
             },
+            kind: None,
+            duration: None,
+            subtitle: None,
         };
         let len = entry.source_id.len() + entry.entry_id.len() + entry.title.len() + 64;
         if bytes + len > 16 * 1024 {

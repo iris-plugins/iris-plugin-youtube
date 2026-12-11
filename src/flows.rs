@@ -1474,6 +1474,11 @@ fn target_to_entry(target: &YoutubeTarget, tag: &str) -> SourceEntry {
                     headers: Vec::new(),
                     origin_grant: None,
                 }),
+                badge: None,
+                description: None,
+                watched_ratio: None,
+                actions: Vec::new(),
+                playable_folder: false,
             }
         }
         YoutubeTarget::Playlist { playlist_id } => SourceEntry {
@@ -1486,6 +1491,11 @@ fn target_to_entry(target: &YoutubeTarget, tag: &str) -> SourceEntry {
             subtitle: Some("点击展开播放列表内全部视频".into()),
             variants: Vec::new(),
             thumbnail: None,
+            badge: None,
+            description: None,
+            watched_ratio: None,
+            actions: Vec::new(),
+            playable_folder: false,
         },
         YoutubeTarget::Channel { channel_ref } => SourceEntry {
             id: format!("channel:{channel_ref}"),
@@ -1497,6 +1507,11 @@ fn target_to_entry(target: &YoutubeTarget, tag: &str) -> SourceEntry {
             subtitle: Some("点击浏览频道投稿视频".into()),
             variants: Vec::new(),
             thumbnail: None,
+            badge: None,
+            description: None,
+            watched_ratio: None,
+            actions: Vec::new(),
+            playable_folder: false,
         },
     }
 }
