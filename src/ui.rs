@@ -77,6 +77,7 @@ pub fn sync_window_ui(
             color: None,
             size: None,
             bold: false,
+            visible_when: None,
         });
         account_widgets.push(Widget::Button {
             label: "登录…".into(),
@@ -95,6 +96,7 @@ pub fn sync_window_ui(
         color: None,
         size: None,
         bold: false,
+        visible_when: None,
     });
 
     let playback_section = SidebarSection {
@@ -113,6 +115,7 @@ pub fn sync_window_ui(
                     opt("0", "只听声音"),
                 ],
                 action_id: Some("set_preferred_height".into()),
+                visible_when: None,
             },
             Widget::Select {
                 id: "preferred_codec".into(),
@@ -124,6 +127,7 @@ pub fn sync_window_ui(
                     opt("avc", "H.264（老机器）"),
                 ],
                 action_id: Some("set_preferred_codec".into()),
+                visible_when: None,
             },
             Widget::Label {
                 text: "机器不支持所选编码时自动换。".into(),
@@ -132,12 +136,14 @@ pub fn sync_window_ui(
                 color: None,
                 size: None,
                 bold: false,
+                visible_when: None,
             },
             Widget::Toggle {
                 id: "sponsorblock_enabled".into(),
                 label: "跳过赞助片段".into(),
                 checked: prefs.sponsorblock_enabled,
                 action_id: Some("set_sponsorblock_enabled".into()),
+                visible_when: None,
             },
             Widget::Label {
                 text: "用社区标注（SponsorBlock），片头片尾、赞助口播会标在进度条上。".into(),
@@ -146,12 +152,14 @@ pub fn sync_window_ui(
                 color: None,
                 size: None,
                 bold: false,
+                visible_when: None,
             },
             Widget::Toggle {
                 id: "subtitles_enabled".into(),
                 label: "自动加载字幕".into(),
                 checked: prefs.subtitles_enabled,
                 action_id: Some("set_subtitles_enabled".into()),
+                visible_when: None,
             },
             Widget::Select {
                 id: "preferred_sub_lang".into(),
@@ -165,6 +173,7 @@ pub fn sync_window_ui(
                     opt("all", "全部（最多 4 条）"),
                 ],
                 action_id: Some("set_preferred_sub_lang".into()),
+                visible_when: None,
             },
         ],
         collapsible: false,
@@ -190,6 +199,7 @@ pub fn sync_window_ui(
                 ),
             ],
             action_id: Some("set_backend_mode".into()),
+            visible_when: None,
         },
         Widget::Label {
             text: "直连走 YouTube InnerTube 接口；备用服务器是 Piped / Invidious 实例。".into(),
@@ -198,6 +208,7 @@ pub fn sync_window_ui(
             color: None,
             size: None,
             bold: false,
+            visible_when: None,
         },
         Widget::Stat {
             label: "备用服务器".into(),
@@ -218,6 +229,7 @@ pub fn sync_window_ui(
             color: None,
             size: None,
             bold: false,
+            visible_when: None,
         });
     }
     advanced_widgets.push(Widget::Button {
@@ -254,8 +266,8 @@ pub fn sync_window_ui(
         HostCommand::SetSidebar {
             panel: Some(Box::new(panel)),
         },
-        HostCommand::SetStatus {
-            badge: Some(Box::new(badge)),
+        HostCommand::SetStatuses {
+            badges: vec![badge],
         },
     ]
 }
@@ -274,7 +286,7 @@ pub fn build_login_modal(current_name: Option<&str>) -> PluginModal {
                 value: String::new(),
                 placeholder: "SAPISID=xxx; __Secure-1PSID=yyy; SID=zzz 或 Bearer ya29...".into(),
                 secret: true,
-                action_id: None,
+                action_id: None,visible_when: None,
             },
             Widget::Input {
                 id: "account_label".into(),
@@ -282,7 +294,7 @@ pub fn build_login_modal(current_name: Option<&str>) -> PluginModal {
                 value: current_name.unwrap_or("").to_owned(),
                 placeholder: "例如：主账号".into(),
                 secret: false,
-                action_id: None,
+                action_id: None,visible_when: None,
             },
         ],
         submit_label: Some("保存并验证".into()),
@@ -290,7 +302,7 @@ pub fn build_login_modal(current_name: Option<&str>) -> PluginModal {
         timer: None,
         width: None,
         max_height: None,
-        hide_footer: false,
+        hide_footer: false,secondary_actions: Vec::new(), status: None,
     }
 }
 
@@ -307,14 +319,14 @@ pub fn build_target_modal() -> PluginModal {
             value: String::new(),
             placeholder: "https://www.youtube.com/watch?v=dQw4w9WgXcQ 或 PL... 或 @mkbhd".into(),
             secret: false,
-            action_id: None,
+            action_id: None,visible_when: None,
         }],
         submit_label: Some("放到首页".into()),
         cancel_label: Some("取消".into()),
         timer: None,
         width: None,
         max_height: None,
-        hide_footer: false,
+        hide_footer: false,secondary_actions: Vec::new(), status: None,
     }
 }
 
@@ -336,7 +348,7 @@ pub fn build_backend_modal(prefs: &Preferences) -> PluginModal {
                     opt(BackendMode::Piped.as_str(), BackendMode::Piped.label()),
                     opt(BackendMode::Invidious.as_str(), BackendMode::Invidious.label()),
                 ],
-                action_id: None,
+                action_id: None,visible_when: None,
             },
             Widget::Input {
                 id: "instance".into(),
@@ -344,7 +356,7 @@ pub fn build_backend_modal(prefs: &Preferences) -> PluginModal {
                 value: prefs.custom_instance.clone(),
                 placeholder: "https://pipedapi.kavin.rocks 或 http://192.168.1.50:3000".into(),
                 secret: false,
-                action_id: None,
+                action_id: None,visible_when: None,
             },
             Widget::Input {
                 id: "region".into(),
@@ -352,7 +364,7 @@ pub fn build_backend_modal(prefs: &Preferences) -> PluginModal {
                 value: prefs.region.clone(),
                 placeholder: "US / JP / HK / TW / GB".into(),
                 secret: false,
-                action_id: None,
+                action_id: None,visible_when: None,
             },
         ],
         submit_label: Some("保存配置".into()),
@@ -360,7 +372,7 @@ pub fn build_backend_modal(prefs: &Preferences) -> PluginModal {
         timer: None,
         width: None,
         max_height: None,
-        hide_footer: false,
+        hide_footer: false,secondary_actions: Vec::new(), status: None,
     }
 }
 

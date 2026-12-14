@@ -418,11 +418,15 @@ impl YoutubePlugin {
                     Ok(vec![HostCommand::SourceError {
                         request_id,
                         message: "该条目为片单或频道文件夹，请在目录中双击展开浏览".into(),
+                        focus_field: None,
+                        kind: Default::default(),
                     }])
                 }
                 None => Ok(vec![HostCommand::SourceError {
                     request_id,
                     message: "无法识别的 YouTube 媒体条目 ID".into(),
+                    focus_field: None,
+                    kind: Default::default(),
                 }]),
             },
             HostEvent::ResolveUrl { request_id, url } => match parse_target(&url) {
@@ -454,12 +458,16 @@ impl YoutubePlugin {
                             message: format!(
                                 "已将片单 {playlist_id} 置顶至「YouTube · 首页」，请在侧栏展开选集"
                             ),
+                            focus_field: None,
+                            kind: Default::default(),
                         },
                     ])
                 }
                 _ => Ok(vec![HostCommand::SourceError {
                     request_id,
                     message: "该 YouTube 链接不包含可直播的视频 ID".into(),
+                    focus_field: None,
+                    kind: Default::default(),
                 }]),
             },
             HostEvent::RequestCancelled { request_id } => {
@@ -479,7 +487,7 @@ impl YoutubePlugin {
             HostEvent::Action { id, value, .. } => {
                 self.handle_action(state, &id, value, host, now_secs)
             }
-            HostEvent::ModalSubmit { id, values } => {
+            HostEvent::ModalSubmit { id, values, .. } => {
                 self.handle_modal_submit(state, &id, &values, host)
             }
             HostEvent::OriginGranted {

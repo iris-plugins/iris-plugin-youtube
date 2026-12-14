@@ -130,6 +130,8 @@ impl YoutubePlugin {
                 return vec![HostCommand::SourceError {
                     request_id,
                     message,
+                    focus_field: None,
+                    kind: Default::default(),
                 }];
             }
         };
@@ -160,6 +162,8 @@ impl YoutubePlugin {
             return vec![HostCommand::SourceError {
                 request_id,
                 message: format!("无法提交 YouTube 目录请求：{}", error_message(e)),
+                focus_field: None,
+                kind: Default::default(),
             }];
         }
         Vec::new()
@@ -183,6 +187,8 @@ impl YoutubePlugin {
                     return vec![HostCommand::SourceError {
                         request_id,
                         message: msg.into(),
+                        focus_field: None,
+                        kind: Default::default(),
                     }];
                 }
             };
@@ -193,6 +199,8 @@ impl YoutubePlugin {
                 message: format!(
                     "自建实例 {base_url} 尚未获得私网/自定义端口 Origin 授权，请在 YouTube 侧栏点击「配置实例…」完成授权"
                 ),
+                focus_field: None,
+                kind: Default::default(),
             }];
         }
         let flavor = piped::detect_flavor(&base_url, self.prefs.backend_mode);
@@ -210,6 +218,8 @@ impl YoutubePlugin {
                 return vec![HostCommand::SourceError {
                     request_id,
                     message,
+                    focus_field: None,
+                    kind: Default::default(),
                 }];
             }
         };
@@ -236,6 +246,8 @@ impl YoutubePlugin {
             return vec![HostCommand::SourceError {
                 request_id,
                 message: format!("无法访问备用实例：{}", error_message(e)),
+                focus_field: None,
+                kind: Default::default(),
             }];
         }
         Vec::new()
@@ -322,6 +334,8 @@ impl YoutubePlugin {
             return vec![HostCommand::SourceError {
                 request_id,
                 message: format!("无法发起 YouTube 播放解析：{}", error_message(e)),
+                focus_field: None,
+                kind: Default::default(),
             }];
         }
         Vec::new()
@@ -345,6 +359,8 @@ impl YoutubePlugin {
             return vec![HostCommand::SourceError {
                 request_id,
                 message: prior_error.unwrap_or_else(|| "备用实例地址配置无效".into()),
+                focus_field: None,
+                kind: Default::default(),
             }];
         };
         let grant = self.origin_grants.get(&origin).copied();
@@ -353,6 +369,8 @@ impl YoutubePlugin {
                 request_id,
                 message: prior_error
                     .unwrap_or_else(|| format!("自建实例 {base_url} 尚未获得私网 Origin 授权")),
+                focus_field: None,
+                kind: Default::default(),
             }];
         }
         let flavor = piped::detect_flavor(&base_url, self.prefs.backend_mode);
@@ -381,6 +399,8 @@ impl YoutubePlugin {
                 request_id,
                 message: prior_error
                     .unwrap_or_else(|| format!("备用实例请求失败：{}", error_message(e))),
+                focus_field: None,
+                kind: Default::default(),
             }];
         }
         Vec::new()
@@ -733,6 +753,8 @@ impl YoutubePlugin {
                     return vec![HostCommand::SourceError {
                         request_id,
                         message: "账号状态已变更，请刷新目录".into(),
+                        focus_field: None,
+                        kind: Default::default(),
                     }];
                 }
                 let parsed = if (200..300).contains(&status) {
@@ -831,6 +853,8 @@ impl YoutubePlugin {
                     Err(message) => vec![HostCommand::SourceError {
                         request_id,
                         message,
+                        focus_field: None,
+                        kind: Default::default(),
                     }],
                     Ok(mut page) => {
                         finalize_source_page(
@@ -862,6 +886,8 @@ impl YoutubePlugin {
                     return vec![HostCommand::SourceError {
                         request_id,
                         message: format!("备用实例返回 HTTP {status}"),
+                        focus_field: None,
+                        kind: Default::default(),
                     }];
                 }
                 match serde_json::from_slice::<Value>(&body)
@@ -895,6 +921,8 @@ impl YoutubePlugin {
                     Err(message) => vec![HostCommand::SourceError {
                         request_id,
                         message,
+                        focus_field: None,
+                        kind: Default::default(),
                     }],
                 }
             }
@@ -961,6 +989,8 @@ impl YoutubePlugin {
                     return vec![HostCommand::SourceError {
                         request_id,
                         message,
+                        focus_field: None,
+                        kind: Default::default(),
                     }];
                 }
                 match serde_json::from_slice::<Value>(&body)
@@ -978,6 +1008,8 @@ impl YoutubePlugin {
                     Err(message) => vec![HostCommand::SourceError {
                         request_id,
                         message,
+                        focus_field: None,
+                        kind: Default::default(),
                     }],
                 }
             }
@@ -1158,6 +1190,8 @@ impl YoutubePlugin {
         vec![HostCommand::SourceError {
             request_id,
             message: err_msg,
+            focus_field: None,
+            kind: Default::default(),
         }]
     }
 
@@ -1183,6 +1217,8 @@ impl YoutubePlugin {
             Err(message) => vec![HostCommand::SourceError {
                 request_id,
                 message,
+                focus_field: None,
+                kind: Default::default(),
             }],
         }
     }
@@ -1235,6 +1271,8 @@ impl YoutubePlugin {
                 vec![HostCommand::SourceError {
                     request_id,
                     message,
+                    focus_field: None,
+                    kind: Default::default(),
                 }]
             }
             HttpFlow::InnerTubePlayer {
@@ -1263,6 +1301,8 @@ impl YoutubePlugin {
                 vec![HostCommand::SourceError {
                     request_id,
                     message,
+                    focus_field: None,
+                    kind: Default::default(),
                 }]
             }
             HttpFlow::SubtitleTrack { .. } => {

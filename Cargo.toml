@@ -1,6 +1,6 @@
 [package]
 name = "iris-plugin-youtube"
-version = "0.0.6"
+version = "0.0.7"
 edition = "2024"
 rust-version = "1.100"
 license = "MIT OR Apache-2.0"
@@ -11,17 +11,17 @@ description = "Standalone YouTube Wasm sandbox plugin for Iris (Protocol 2 / ABI
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
-iris-plugin-sdk = "0.0.1"
+iris-plugin-sdk = "0.0.2"
 percent-encoding = "2.3"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 url = "2"
 
 [dev-dependencies]
-iris-api = { git = "https://github.com/Alpenl/iris.git", tag = "v0.0.12" }
-iris-base = { git = "https://github.com/Alpenl/iris.git", tag = "v0.0.12" }
-iris-core = { git = "https://github.com/Alpenl/iris.git", tag = "v0.0.12" }
-iris-plugin-host = { git = "https://github.com/Alpenl/iris.git", tag = "v0.0.12" }
+iris-api = { git = "https://github.com/Alpenl/iris.git", tag = "v0.0.41" }
+iris-base = { git = "https://github.com/Alpenl/iris.git", tag = "v0.0.41" }
+iris-core = { git = "https://github.com/Alpenl/iris.git", tag = "v0.0.41" }
+iris-plugin-host = { git = "https://github.com/Alpenl/iris.git", tag = "v0.0.41" }
 
 [lints.rust]
 unsafe_op_in_unsafe_fn = "deny"
