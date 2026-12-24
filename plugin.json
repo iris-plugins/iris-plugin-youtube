@@ -142,6 +142,8 @@
     "sid",
     "__secure-1psid",
     "__secure-3psid",
+    "__secure-1psidts",
+    "__secure-3psidts",
     "__secure-1papisid",
     "__secure-3papisid",
     "login_info",

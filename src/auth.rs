@@ -140,6 +140,10 @@ pub struct StoredSession {
     #[serde(default)]
     pub secure_3psid: String,
     #[serde(default)]
+    pub secure_1psidts: String,
+    #[serde(default)]
+    pub secure_3psidts: String,
+    #[serde(default)]
     pub sid: String,
     #[serde(default)]
     pub hsid: String,
@@ -175,6 +179,8 @@ impl StoredSession {
             ("__Secure-1PAPISID", &self.sapisid),
             ("__Secure-1PSID", &self.secure_1psid),
             ("__Secure-3PSID", &self.secure_3psid),
+            ("__Secure-1PSIDTS", &self.secure_1psidts),
+            ("__Secure-3PSIDTS", &self.secure_3psidts),
             ("SID", &self.sid),
             ("HSID", &self.hsid),
             ("SSID", &self.ssid),
@@ -310,6 +316,8 @@ impl StoredSession {
             }
             "__Secure-1PSID" => self.secure_1psid = clean,
             "__Secure-3PSID" => self.secure_3psid = clean,
+            "__Secure-1PSIDTS" => self.secure_1psidts = clean,
+            "__Secure-3PSIDTS" => self.secure_3psidts = clean,
             "SID" => self.sid = clean,
             "HSID" => self.hsid = clean,
             "SSID" => self.ssid = clean,
@@ -382,4 +390,24 @@ fn is_non_public_host(host: &str) -> bool {
         };
     }
     false
+}
+
+#[cfg(test)]
+mod tests {
+    use super::StoredSession;
+
+    #[test]
+    fn psidts_cookies_round_trip_into_cookie_header() {
+        let session = StoredSession::parse_credential_input(
+            "SAPISID=sapisid_val; __Secure-3PSID=psid_val; __Secure-1PSIDTS=psidts1_val; __Secure-3PSIDTS=psidts3_val",
+            None,
+        )
+        .expect("valid cookie header");
+        assert_eq!(session.secure_1psidts, "psidts1_val");
+        assert_eq!(session.secure_3psidts, "psidts3_val");
+
+        let header = session.cookie_header().expect("authenticated session");
+        assert!(header.contains("__Secure-1PSIDTS=psidts1_val"));
+        assert!(header.contains("__Secure-3PSIDTS=psidts3_val"));
+    }
 }
